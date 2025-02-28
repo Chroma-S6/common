@@ -1,4 +1,4 @@
-﻿namespace Post.Api.Extensions;
+﻿namespace Common;
 
 public class PostgresOptions
 {
