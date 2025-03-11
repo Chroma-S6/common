@@ -12,27 +12,26 @@ public class ValidationBehavior<TRequest, TResponse>(IEnumerable<IValidator<TReq
     {
         ArgumentNullException.ThrowIfNull(next);
 
-        if (validators.Any())
+        if (!validators.Any()) throw new ApplicationException($"No validators found for type '{typeof(TRequest).Name}'");
+
+        var context = new ValidationContext<TRequest>(request);
+
+        var validationResults = await Task.WhenAll(
+            validators.Select(v =>
+                v.ValidateAsync(context, cancellationToken))).ConfigureAwait(false);
+
+        var failures = validationResults
+            .Where(r => r.Errors.Count > 0)
+            .SelectMany(r => r.Errors)
+            .ToList();
+
+        if (failures.Count > 0)
         {
-            var context = new ValidationContext<TRequest>(request);
-
-            var validationResults = await Task.WhenAll(
-                validators.Select(v =>
-                    v.ValidateAsync(context, cancellationToken))).ConfigureAwait(false);
-
-            var failures = validationResults
-                .Where(r => r.Errors.Count > 0)
-                .SelectMany(r => r.Errors)
-                .ToList();
-
-            if (failures.Count > 0)
+            return Activator.CreateInstance<TResponse>() with
             {
-                return Activator.CreateInstance<TResponse>() with
-                {
-                    FailureType = FailureType.User,
-                    FailureReasons = failures.Select(f => f.ErrorMessage).ToList(),
-                };
-            }
+                FailureType = FailureType.User,
+                FailureReasons = failures.Select(f => f.ErrorMessage).ToList(),
+            };
         }
         return await next().ConfigureAwait(false);
     }
