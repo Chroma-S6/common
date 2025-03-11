@@ -6,4 +6,8 @@ public record BaseResponse(FailureType? FailureType, IEnumerable<string>? Failur
     {
 
     }
+    public BaseResponse(FailureType failureType, string failureReason) : this(failureType, [failureReason])
+    {
+
+    }
 };
