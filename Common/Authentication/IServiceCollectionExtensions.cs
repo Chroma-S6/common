@@ -6,33 +6,37 @@ namespace Common.Authentication;
 
 public static class IServiceCollectionExtensions
 {
-    public static IServiceCollection AddIdentityServices(this IServiceCollection services)
+    public static IServiceCollection AddIdentityServices(this IServiceCollection services, bool isDevelopment)
     {
-        services.AddAuthentication(options =>
+        services.PostConfigure<AuthenticationOptions>((authOptions) =>
         {
-            options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-            options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-        }).AddJwtBearer(options =>
-        {
-            options.Events = new JwtBearerEvents
+            services.AddAuthentication(options =>
             {
-                // For debugging purposes only
-                OnAuthenticationFailed = async ctx => throw ctx.Exception
-            };
-            options.Authority = "https://10.108.255.2/realms/Chroma"; //TODO: change to right url
-            options.BackchannelHttpHandler = new HttpClientHandler
+                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+            }).AddJwtBearer(options =>
             {
-                ServerCertificateCustomValidationCallback = delegate { return true; }
-            };
-            options.Audience = "account";
-            options.RequireHttpsMetadata = true;
-            options.TokenValidationParameters = new TokenValidationParameters
-            {
-                ValidateIssuerSigningKey = true,
-                ValidateIssuer = true,
-                ValidateAudience = true,
-                ValidateLifetime = true
-            };
+                if (isDevelopment)
+                    options.Events = new JwtBearerEvents
+                    {
+                        OnAuthenticationFailed = ctx => throw ctx.Exception
+                    };
+
+                options.Authority = authOptions.Authority;
+                options.BackchannelHttpHandler = new HttpClientHandler
+                {
+                    ServerCertificateCustomValidationCallback = delegate { return true; }
+                };
+                options.Audience = authOptions.Audience;
+                options.RequireHttpsMetadata = true;
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuerSigningKey = true,
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateLifetime = true
+                };
+            });
         });
 
         return services.AddAuthorization(options =>
@@ -40,13 +44,12 @@ public static class IServiceCollectionExtensions
             options.AddPolicy("Admin", policy => policy.RequireAssertion(context =>
             {
                 var scopeClaim = context.User.FindFirst(claim => claim.Type == "scope");
-                if (scopeClaim != null)
-                {
-                    var scopes = scopeClaim.Value.Split(' ');
-                    return scopes.Any(s => s.Equals("admin", StringComparison.OrdinalIgnoreCase));
-                }
 
-                return false;
+                if (scopeClaim == null) return false;
+
+                var scopes = scopeClaim.Value.Split(' ');
+                return scopes.Any(s => s.Equals("admin", StringComparison.OrdinalIgnoreCase));
+
             }));
         });
     }
