@@ -39,6 +39,7 @@ public static class IServiceCollectionExtensions
             });
         });
 
+        services.AddHttpContextAccessor();
         services.AddTransient<IAuthenticationUtility, AuthenticationUtility>();
 
         return services.AddAuthorization(options =>
