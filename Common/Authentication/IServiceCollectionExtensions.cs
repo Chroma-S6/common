@@ -39,6 +39,8 @@ public static class IServiceCollectionExtensions
             });
         });
 
+        services.AddTransient<IAuthenticationUtility, AuthenticationUtility>();
+
         return services.AddAuthorization(options =>
         {
             options.AddPolicy("Admin", policy => policy.RequireAssertion(context =>
