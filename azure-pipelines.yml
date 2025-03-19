@@ -34,9 +34,23 @@ jobs:
         inputs:
           useConfigFile: true
           configFilePath: GitVersion.yml
+  - job: analyze
+    dependsOn: versioning
+    steps:
+      - task: SonarCloudPrepare@3
+        inputs:
+          SonarQube: 'sonarqube'
+          organization: 'melanie-van-de-graaf'
+          scannerMode: 'dotnet'
+          projectKey: 'melanie-van-de-graaf_common'
+          projectName: 'common'
+          projectVersion: '$(Build.BuildNumber)'
+      - task: SonarCloudAnalyze@3
+        inputs:
+          jdkversion: 'JAVA_HOME_17_X64'
   - job: pack
     condition: eq(variables['Build.SourceBranch'], 'refs/heads/main')
-    dependsOn: versioning
+    dependsOn: analyze
     steps:
       - task: UseDotNet@2
         displayName: Install .NET
