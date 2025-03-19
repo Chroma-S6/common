@@ -50,5 +50,12 @@ services:
       timeout: 30s
       retries: 5
       start_period: 20s
+  rabbitmq:
+    ports:
+      - "8081:15672"
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    image: rabbitmq:3-management
 volumes:
   minio:
