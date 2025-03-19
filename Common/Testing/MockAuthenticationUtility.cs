@@ -4,14 +4,25 @@ namespace Common.Testing;
 
 public class MockAuthenticationUtility(string? userId) : IAuthenticationUtility
 {
+    private string? _userId = userId;
     public string? GetUserId()
     {
-        return userId;
+        return _userId;
     }
 
     public bool TryGetUserId(out string? userIdOut)
     {
-        userIdOut = userId;
-        return userId != null;
+        userIdOut = _userId;
+        return _userId != null;
+    }
+
+    public void SetUnauthenticated()
+    {
+        _userId = null;
+    }
+
+    public void ResetUnauthenticated()
+    {
+        _userId = userId;
     }
 }
