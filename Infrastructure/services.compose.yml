@@ -1,3 +1,4 @@
 include:
   - "../../frontend/compose.yml"
   - "../../post/compose.yml"
+  - "../../gateway/compose.yml"
