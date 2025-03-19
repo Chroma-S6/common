@@ -37,6 +37,11 @@ jobs:
   - job: analyze
     dependsOn: versioning
     steps:
+      - task: UseDotNet@2
+        displayName: Install .NET
+        inputs:
+          version: '9.x'
+          projectVersion: '$(Build.BuildNumber)'
       - task: SonarCloudPrepare@3
         inputs:
           SonarQube: 'sonarqube'
@@ -45,6 +50,10 @@ jobs:
           projectKey: 'melanie-van-de-graaf_common'
           projectName: 'common'
           projectVersion: '$(Build.BuildNumber)'
+      - task: DotNetCoreCLI@2
+        inputs:
+          command: 'build'
+          projects: 'Common/*.csproj'
       - task: SonarCloudAnalyze@3
         inputs:
           jdkversion: 'JAVA_HOME_17_X64'
