@@ -5,20 +5,15 @@ namespace Common.Authentication;
 
 public class AuthenticationUtility(IHttpContextAccessor httpContextAccessor) : IAuthenticationUtility
 {
-    public Guid? GetUserId()
+    public string? GetUserId()
     {
         return TryGetUserId(out var userId) ? userId : null;
     }
 
-    public bool TryGetUserId(out Guid? userId)
+    public bool TryGetUserId(out string? userId)
     {
-        userId = null;
-        if (!Guid.TryParse(
-                httpContextAccessor.HttpContext?.User.Claims
-                    .FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value,
-                out var parsed)) return false;
-
-        userId = parsed;
-        return true;
+        userId = httpContextAccessor.HttpContext?.User.Claims
+            .FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
+        return userId!=null;
     }
 }

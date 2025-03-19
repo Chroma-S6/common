@@ -2,6 +2,6 @@ namespace Common.Authentication;
 
 public interface IAuthenticationUtility
 {
-    Guid? GetUserId();
-    bool TryGetUserId(out Guid? userId);
+    string? GetUserId();
+    bool TryGetUserId(out string? userId);
 }
