@@ -59,7 +59,7 @@ jobs:
           jdkversion: 'JAVA_HOME_17_X64'
   - job: pack
     condition: eq(variables['Build.SourceBranch'], 'refs/heads/main')
-    dependsOn: analyze
+    dependsOn: versioning
     steps:
       - task: UseDotNet@2
         displayName: Install .NET
