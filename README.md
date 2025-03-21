@@ -1,4 +1,4 @@
-# ChromaCommon
+# Chroma
 
 ## Project Repositories
 
