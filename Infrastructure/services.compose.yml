@@ -1,4 +1,7 @@
 include:
   - "../../frontend/compose.yml"
-  - "../../post/compose.yml"
   - "../../gateway/compose.yml"
+  - "../../post/compose.yml"
+  - "../../interaction/compose.yml"
+  - "../../profile/compose.yml"
+  - "../../search/compose.yml"
