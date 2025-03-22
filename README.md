@@ -10,8 +10,8 @@
 
 [Post](https://dev.azure.com/melanie-van-de-graaf/chroma/_git/post)
 
-[Post](https://dev.azure.com/melanie-van-de-graaf/chroma/_git/interaction)
+[Interaction](https://dev.azure.com/melanie-van-de-graaf/chroma/_git/interaction)
 
-[Post](https://dev.azure.com/melanie-van-de-graaf/chroma/_git/search)
+[Search](https://dev.azure.com/melanie-van-de-graaf/chroma/_git/search)
 
-[Post](https://dev.azure.com/melanie-van-de-graaf/chroma/_git/profile)
+[Profile](https://dev.azure.com/melanie-van-de-graaf/chroma/_git/profile)
