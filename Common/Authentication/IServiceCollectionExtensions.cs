@@ -10,7 +10,7 @@ namespace Common.Authentication;
 
 public static class IServiceCollectionExtensions
 {
-    public static IServiceCollection AddIdentityServicesNew(IServiceCollection services, IConfiguration config,
+    public static IServiceCollection AddIdentityServices(this IServiceCollection services, IConfiguration config,
         bool isDevelopment)
     {
         AuthenticationOptions? authOptions = config.GetSection(AuthenticationOptions.Key).Get<AuthenticationOptions>();
