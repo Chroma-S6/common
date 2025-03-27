@@ -1,43 +1,32 @@
-﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+﻿using IdentityModel.Client;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
+using Zitadel.Credentials;
+using Zitadel.Extensions;
 
 namespace Common.Authentication;
 
 public static class IServiceCollectionExtensions
 {
-    public static IServiceCollection AddIdentityServices(this IServiceCollection services, bool isDevelopment)
+    public static IServiceCollection AddIdentityServices(this IServiceCollection services, IConfiguration config,
+        bool isDevelopment)
     {
-        services.PostConfigure<AuthenticationOptions>((authOptions) =>
-        {
-            services.AddAuthentication(options =>
-            {
-                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-            }).AddJwtBearer(options =>
-            {
-                if (isDevelopment)
-                    options.Events = new JwtBearerEvents
-                    {
-                        OnAuthenticationFailed = ctx => throw ctx.Exception
-                    };
+        var authOptions = config.GetSection(AuthenticationOptions.Key).Get<AuthenticationOptions>();
 
+        if (authOptions == null)
+        {
+            throw new InvalidOperationException("Authentication options are not configured.");
+        }
+
+        services.AddAuthentication()
+            .AddZitadelIntrospection(options =>
+            {
                 options.Authority = authOptions.Authority;
-                options.BackchannelHttpHandler = new HttpClientHandler
-                {
-                    ServerCertificateCustomValidationCallback = delegate { return true; }
-                };
-                options.Audience = authOptions.Audience;
-                options.RequireHttpsMetadata = true;
-                options.TokenValidationParameters = new TokenValidationParameters
-                {
-                    ValidateIssuerSigningKey = true,
-                    ValidateIssuer = true,
-                    ValidateAudience = true,
-                    ValidateLifetime = true
-                };
+                options.JwtProfile = Application.LoadFromJsonString(authOptions.JwtProfile);
+                options.DiscoveryPolicy.RequireHttps = false;
             });
-        });
 
         services.AddHttpContextAccessor();
         services.AddTransient<IAuthenticationUtility, AuthenticationUtility>();
@@ -52,7 +41,6 @@ public static class IServiceCollectionExtensions
 
                 var scopes = scopeClaim.Value.Split(' ');
                 return scopes.Any(s => s.Equals("admin", StringComparison.OrdinalIgnoreCase));
-
             }));
         });
     }
