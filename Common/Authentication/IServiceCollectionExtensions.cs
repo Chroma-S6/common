@@ -10,10 +10,10 @@ namespace Common.Authentication;
 
 public static class IServiceCollectionExtensions
 {
-    public static IServiceCollection AddIdentityServices(this IServiceCollection services, IConfiguration config,
+    public static IServiceCollection AddIdentityServicesNew(IServiceCollection services, IConfiguration config,
         bool isDevelopment)
     {
-        var authOptions = config.GetSection(AuthenticationOptions.Key).Get<AuthenticationOptions>();
+        AuthenticationOptions? authOptions = config.GetSection(AuthenticationOptions.Key).Get<AuthenticationOptions>();
 
         if (authOptions == null)
         {
@@ -23,7 +23,7 @@ public static class IServiceCollectionExtensions
         services.AddAuthentication()
             .AddZitadelIntrospection(options =>
             {
-                options.Authority = authOptions.Authority;
+                options.Authority = authOptions.Authority.TrimEnd('/');
                 options.JwtProfile = Application.LoadFromJsonString(authOptions.JwtProfile);
                 options.DiscoveryPolicy.RequireHttps = false;
             });
