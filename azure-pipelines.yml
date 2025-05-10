@@ -80,10 +80,9 @@ jobs:
           PathtoPublish: '$(Build.ArtifactStagingDirectory)'
           ArtifactName: 'chroma.common'
           publishLocation: 'Container'
-      - task: NuGetCommand@2
+      - task: DotNetCoreCLI@2
         inputs:
           command: 'push'
           packagesToPush: '$(Build.ArtifactStagingDirectory)/**/*.nupkg;!$(Build.ArtifactStagingDirectory)/**/*.symbols.nupkg'
           nuGetFeedType: 'internal'
           publishVstsFeed: '07b541d4-dd33-4644-80e1-027a2833d24c/aa6093e9-3e56-4f70-b606-daa50da652af'
-          allowPackageConflicts: true

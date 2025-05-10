@@ -1,5 +1,5 @@
 apiVersion: v2
-name: Chroma
+name: chroma-dev-apps
 description: Chroma App of Apps
 
 # A chart can be either an 'application' or a 'library' chart.
