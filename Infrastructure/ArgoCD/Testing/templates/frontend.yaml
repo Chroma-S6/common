@@ -2,7 +2,7 @@
 kind: Application
 metadata:
   name: frontend
-  namespace: argocd-system
+  namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
 spec:
