@@ -12,5 +12,5 @@ spec:
   project: {{ .Values.spec.project }}
   source:
     path: Kubernetes
-    repoURL: https://melanie-van-de-graaf@dev.azure.com/melanie-van-de-graaf/chroma/_git/frontend
+    repoURL: git@ssh.dev.azure.com:v3/melanie-van-de-graaf/chroma/frontend
     targetRevision: {{ .Values.spec.source.targetRevision }}
