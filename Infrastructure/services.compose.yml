@@ -1,7 +1,0 @@
-include:
-  - "../../frontend/compose.yml"
-  - "../../gateway/compose.yml"
-  - "../../post/compose.yml"
-  - "../../interaction/compose.yml"
-  - "../../profile/compose.yml"
-  - "../../search/compose.yml"

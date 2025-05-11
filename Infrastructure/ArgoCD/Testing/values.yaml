@@ -1,7 +1,0 @@
-spec:
-  destination:
-    server: https://kubernetes.default.svc
-    namespace: chroma-dev
-  project: default
-  source:
-    targetRevision: deploy-dev
