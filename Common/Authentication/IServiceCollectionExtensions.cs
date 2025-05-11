@@ -20,11 +20,27 @@ public static class IServiceCollectionExtensions
             throw new InvalidOperationException("Authentication options are not configured.");
         }
 
+        Application jwtProfile;
+
+        if (authOptions.JwtProfileString != string.Empty)
+            jwtProfile = Application.LoadFromJsonString(authOptions.JwtProfileString);
+        else
+        {
+            if (authOptions.JwtProfileFilePath == string.Empty)
+            {
+                throw new ApplicationException("No jwt profile found for zitadel introspection");
+            }
+            jwtProfile = Application.LoadFromJsonFile(Path.Combine(Directory.GetCurrentDirectory(), authOptions.JwtProfileFilePath));
+        }
+
+
+
         services.AddAuthentication()
             .AddZitadelIntrospection(options =>
             {
                 options.Authority = authOptions.Authority.TrimEnd('/');
-                options.JwtProfile = Application.LoadFromJsonString(authOptions.JwtProfile);
+                options.JwtProfile = jwtProfile;
+
                 options.DiscoveryPolicy.RequireHttps = false;
             });
 
