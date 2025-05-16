@@ -26,7 +26,7 @@ public static class IServiceCollectionExtensions
                 cfg.Host(rabbitMqOptions.Host, rabbitMqOptions.Port, "/", h =>
                 {
                     h.Username(rabbitMqOptions.Username);
-                    h.Password(rabbitMqOptions.Username);
+                    h.Password(rabbitMqOptions.Password);
                 });
                 configure?.Invoke(context, cfg);
             });
