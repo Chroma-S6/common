@@ -8,11 +8,13 @@ public class ValidationBehavior<TRequest, TResponse>(IEnumerable<IValidator<TReq
     where TRequest : class
     where TResponse : BaseResponse
 {
-    public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken cancellationToken)
+    public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next,
+        CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(next);
 
-        if (!validators.Any()) throw new ApplicationException($"No validators found for type '{typeof(TRequest).Name}'");
+        if (!validators.Any())
+            throw new ApplicationException($"No validators found for type '{typeof(TRequest).Name}'");
 
         var context = new ValidationContext<TRequest>(request);
 
@@ -26,13 +28,11 @@ public class ValidationBehavior<TRequest, TResponse>(IEnumerable<IValidator<TReq
             .ToList();
 
         if (failures.Count > 0)
-        {
             return Activator.CreateInstance<TResponse>() with
             {
                 FailureType = FailureType.User,
-                FailureReasons = failures.Select(f => f.ErrorMessage).ToList(),
+                FailureReasons = failures.Select(f => f.ErrorMessage).ToList()
             };
-        }
         return await next().ConfigureAwait(false);
     }
 }

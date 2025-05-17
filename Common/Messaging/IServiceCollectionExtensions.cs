@@ -2,21 +2,18 @@
 using MassTransit;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Zitadel.Credentials;
-using Zitadel.Extensions;
 
 namespace Common.Messaging;
 
 public static class IServiceCollectionExtensions
 {
-    public static IServiceCollection AddMessaging(this IServiceCollection services, IConfiguration config, Action<IBusRegistrationConfigurator>? configureMassTransit=null, Action<IBusRegistrationContext, IRabbitMqBusFactoryConfigurator>? configureRabbitMq=null)
+    public static IServiceCollection AddMessaging(this IServiceCollection services, IConfiguration config,
+        Action<IBusRegistrationConfigurator>? configureMassTransit = null,
+        Action<IBusRegistrationContext, IRabbitMqBusFactoryConfigurator>? configureRabbitMq = null)
     {
-        RabbitMQOptions? rabbitMqOptions = config.GetSection(RabbitMQOptions.Key).Get<RabbitMQOptions>();
+        var rabbitMqOptions = config.GetSection(RabbitMQOptions.Key).Get<RabbitMQOptions>();
 
-        if (rabbitMqOptions == null)
-        {
-            throw new InvalidOperationException("Authentication options are not configured.");
-        }
+        if (rabbitMqOptions == null) throw new InvalidOperationException("Authentication options are not configured.");
 
         services.AddMassTransit(x =>
         {

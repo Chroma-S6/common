@@ -5,6 +5,7 @@ namespace Common.Testing;
 public class MockAuthenticationUtility(string? userId) : IAuthenticationUtility
 {
     private string? _userId = userId;
+
     public string? GetUserId()
     {
         return _userId;

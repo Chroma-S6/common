@@ -13,6 +13,6 @@ public class AuthenticationUtility(IHttpContextAccessor httpContextAccessor) : I
     public bool TryGetUserId(out string? userId)
     {
         userId = httpContextAccessor.HttpContext?.User.FindFirstValue("sub");
-        return userId!=null;
+        return userId != null;
     }
 }

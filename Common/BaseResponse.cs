@@ -4,10 +4,9 @@ public record BaseResponse(FailureType? FailureType, IEnumerable<string>? Failur
 {
     public BaseResponse() : this(null, (IEnumerable<string>?)null)
     {
-
     }
+
     public BaseResponse(FailureType? failureType, string? failureReason) : this(failureType, [failureReason!])
     {
-
     }
-};
+}
