@@ -9,7 +9,7 @@ namespace Common.Messaging;
 
 public static class IServiceCollectionExtensions
 {
-    public static IServiceCollection AddMessaging(this IServiceCollection services, IConfiguration config, Action<IBusRegistrationContext, IRabbitMqBusFactoryConfigurator>? configure=null)
+    public static IServiceCollection AddMessaging(this IServiceCollection services, IConfiguration config, Action<IBusRegistrationConfigurator>? configureMassTransit=null, Action<IBusRegistrationContext, IRabbitMqBusFactoryConfigurator>? configureRabbitMq=null)
     {
         RabbitMQOptions? rabbitMqOptions = config.GetSection(RabbitMQOptions.Key).Get<RabbitMQOptions>();
 
@@ -20,6 +20,7 @@ public static class IServiceCollectionExtensions
 
         services.AddMassTransit(x =>
         {
+            configureMassTransit?.Invoke(x);
             x.UsingRabbitMq((context, cfg) =>
             {
                 cfg.ConfigureEndpoints(context);
@@ -28,7 +29,7 @@ public static class IServiceCollectionExtensions
                     h.Username(rabbitMqOptions.Username);
                     h.Password(rabbitMqOptions.Password);
                 });
-                configure?.Invoke(context, cfg);
+                configureRabbitMq?.Invoke(context, cfg);
             });
         });
 
